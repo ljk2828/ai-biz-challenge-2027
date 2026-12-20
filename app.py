@@ -951,9 +951,10 @@ def render_planner(df, art):
             fig.add_vline(x=res["n"], line_dash="dash", line_color=RED)
             fig.add_trace(go.Scatter(x=[res["n"]], y=[res["net_profit"] / 1e4], mode="markers+text",
                                      text=[f"선택: {res['n']:,}명<br>순이익 {res['net_profit'] / 1e4:,.0f}만 원"],
-                                     textposition="middle right", textfont=dict(color=RED, size=12),
+                                     textposition="top left", textfont=dict(color=RED, size=12),
                                      marker=dict(color=RED, size=10), showlegend=False))
-        fig.update_layout(xaxis=dict(title="우선 타깃 고객 수 (명)", range=[0, max(len(cand) * 1.15, 10)]), yaxis_title="누적 순이익 (만 원)")
+        fig.update_layout(xaxis=dict(title="우선 타깃 고객 수 (명)", range=[0, max(len(cand) * 1.15, 10)]),
+                          yaxis=dict(title="누적 순이익 (만 원)", range=[0, max(cum_net.max() / 1e4 * 1.18, 10)]))
         style_fig(fig, height=340, title=None)
         st.plotly_chart(fig, config={"displayModeBar": False}, key="roi_cum")
 
